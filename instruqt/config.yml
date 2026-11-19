@@ -1,0 +1,92 @@
+version: "3"
+virtualmachines:
+- name: scylladb
+  image: scylladb/vector-2026-3-4
+  shell: /bin/bash
+  machine_type: n2-standard-2
+# One AWS account per learner, deleted when the lab ends. The bot calls Claude on Amazon Bedrock with it.
+aws_accounts:
+- name: sandbox
+  services:
+  - bedrock
+  - sts
+  regions:
+  - us-east-1
+  - us-east-2
+  - us-west-1
+  - us-west-2
+  # The learner's keys are readable on the VM, so they only get what the bot needs:
+  # Claude Haiku 4.5 through the us. inference profile (routes within the four US regions).
+  iam_policy: |
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "InvokeHaiku45",
+          "Effect": "Allow",
+          "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+          "Resource": [
+            "arn:aws:bedrock:*:*:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+            "arn:aws:bedrock:us-east-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+            "arn:aws:bedrock:us-west-1::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+            "arn:aws:bedrock:us-west-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0"
+          ]
+        },
+        {
+          "Sid": "ListModels",
+          "Effect": "Allow",
+          "Action": ["bedrock:ListFoundationModels", "bedrock:GetFoundationModel"],
+          "Resource": "*"
+        },
+        {
+          "Sid": "AnthropicUseCaseForm",
+          "Effect": "Allow",
+          "Action": ["bedrock:GetUseCaseForModelAccess", "bedrock:PutUseCaseForModelAccess"],
+          "Resource": "*"
+        },
+        {
+          "Sid": "ViewMarketplaceSubscriptions",
+          "Effect": "Allow",
+          "Action": "aws-marketplace:ViewSubscriptions",
+          "Resource": "*"
+        },
+        {
+          "Sid": "SubscribeToHaiku45Only",
+          "Effect": "Allow",
+          "Action": "aws-marketplace:Subscribe",
+          "Resource": "*",
+          "Condition": {"StringEquals": {"aws-marketplace:ProductId": "prod-xdkflymybwmvi"}}
+        }
+      ]
+    }
+  # Instruqt denies every other model and stops the play when it goes over these totals.
+  # A play is ~115-135k tokens on Claude (12 chat turns: ~112k in / ~2.5k out, almost all of it mem0's
+  # extraction prompt), ~130k on Gemini. These caps leave about 4x room for replays and typing.
+  # Worst case per play at Haiku 4.5 prices ($1 in / $5 out per million): about $3.
+  service_limits:
+    bedrock:
+      models:
+      - model: anthropic.claude-haiku-4-5-20251001-v1:0
+        limits:
+          input_token_count: 500000
+          output_token_count: 500000
+  scp_policy: |
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "DenyExpensiveBedrockFeatures",
+          "Effect": "Deny",
+          "Action": [
+            "bedrock:CreateProvisionedModelThroughput",
+            "bedrock:UpdateProvisionedModelThroughput",
+            "bedrock:CreateModelCustomizationJob",
+            "bedrock:CreateModelImportJob",
+            "bedrock:CreateModelInvocationJob",
+            "bedrock:CreateMarketplaceModelEndpoint"
+          ],
+          "Resource": "*"
+        }
+      ]
+    }

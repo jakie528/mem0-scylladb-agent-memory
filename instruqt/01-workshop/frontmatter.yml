@@ -1,0 +1,36 @@
+---
+slug: workshop
+id: nn9yqtiktt8y
+type: challenge
+title: Agent memory with mem0 and ScyllaDB
+teaser: From a bot with no memory to a highly available memory layer, in 9 exercises.
+tabs:
+- id: b7ledbdcrp9t
+  title: Terminal
+  type: terminal
+  hostname: scylladb
+  workdir: /root/mem0-lab/lab
+- id: m5wmeupaooic
+  title: Terminal 2
+  type: terminal
+  hostname: scylladb
+  workdir: /root/mem0-lab/lab
+- id: v9xxznibfxbj
+  title: App
+  type: service
+  hostname: scylladb
+  port: 8501
+- id: vy7kqqucaxdk
+  title: Monitoring
+  type: service
+  hostname: scylladb
+  port: 3000
+- id: 3h00xrh82pug
+  title: Code
+  type: code
+  hostname: scylladb
+  path: /root/mem0-lab/lab
+difficulty: ""
+timelimit: 7200
+enhanced_loading: null
+---

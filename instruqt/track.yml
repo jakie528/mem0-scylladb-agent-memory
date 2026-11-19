@@ -1,0 +1,32 @@
+slug: mem0-scylladb-agent-memory
+id: aievrfyotelb
+title: Agent Memory with mem0 and ScyllaDB
+teaser: Give an AI support bot a memory with mem0, stored in a 3-node ScyllaDB cluster.
+description: |-
+  Start with a support bot that forgets everything between tickets. Add mem0 step by step:
+  add and search memories, scope them by customer, bot and ticket, update and delete them,
+  tag them with metadata, control what gets remembered, then stop a ScyllaDB node to see
+  high availability. Every step shows the CQL mem0 runs on ScyllaDB.
+icon: https://avatars.githubusercontent.com/u/14364730?s=200&v=4
+tags:
+- scylladb
+- mem0
+- vector-search
+- ai-agents
+owner: scylladb
+developers:
+- attila.toth@scylladb.com
+show_timer: true
+skipping_enabled: true
+idle_timeout: 1800
+timelimit: 7200
+lab_config:
+  sidebar_enabled: true
+  feedback_recap_enabled: true
+  feedback_tab_enabled: false
+  loadingMessages: true
+  hideStopButton: false
+  default_layout: AssignmentLeft
+  default_layout_sidebar_size: 33
+checksum: "1697545878628920508"
+enhanced_loading: false
