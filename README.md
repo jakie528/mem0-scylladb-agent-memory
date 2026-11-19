@@ -13,6 +13,7 @@ Complete workshop guide, step-by-step instructions, CQL traces, and runnable lab
 - **[Exercises & CQL Cheatsheet](docs/EXERCISES_CHEATSHEET.md)** — Quick-reference table of commands, ScyllaDB DDL/DML queries, `mem0` Python API patterns, and key architectural notes.
 - **[Lab Technical README](lab/README.md)** — Stack versions, local execution details, monitoring setup, and LLM usage details.
 - **[Raw Instruqt Assignment](docs/instruqt-assignment-raw.md)** — Unmodified assignment markdown exported directly from the Instruqt track.
+- **[ScyllaDB Vector Search Filtering — Local Vector Indexes](https://cloud.docs.scylladb.com/stable/vector-search/vector-search-filtering.html#local-vector-indexes)** — Official ScyllaDB docs on local vector indexes and vector search filtering.
 
 ---
 
@@ -24,7 +25,7 @@ Complete workshop guide, step-by-step instructions, CQL traces, and runnable lab
 | **01** | Start the ScyllaDB cluster | 3-node ScyllaDB (`2026.3.4`) across 3 racks + Vector Store (`1.14.0`) + Prometheus/Grafana | [`lab/exercise/01-start-scylladb/`](lab/exercise/01-start-scylladb/) |
 | **02** | Connect mem0 to ScyllaDB | Create RF=3 tablets keyspace (`plushie_shop`); `mem0` creates `memories`, `memories_entities`, and 12 indexes | [`lab/exercise/02-connect-mem0/`](lab/exercise/02-connect-mem0/) |
 | **03** | Write memories with `add()` | Extract facts via LLM, embed with `BAAI/bge-small-en-v1.5` (384 dims), write vectors & entities to ScyllaDB | [`lab/exercise/03-add-memories/`](lab/exercise/03-add-memories/) |
-| **04** | Read memories with `search()` | Standard memory loop (`search → prompt → LLM → add`) using local vector index (`ORDER BY vector ANN OF ?`) | [`lab/exercise/04-search-memories/`](lab/exercise/04-search-memories/) |
+| **04** | Read memories with `search()` | Standard memory loop (`search → prompt → LLM → add`) using [local vector index](https://cloud.docs.scylladb.com/stable/vector-search/vector-search-filtering.html#local-vector-indexes) (`ORDER BY vector ANN OF ?`) | [`lab/exercise/04-search-memories/`](lab/exercise/04-search-memories/) |
 | **05** | Memory lifecycle | Human Rep Dashboard using `get_all()`, `update()`, `delete()`, `history()` (local SQLite), `delete_all()` | [`lab/exercise/05-memory-lifecycle/`](lab/exercise/05-memory-lifecycle/) |
 | **06** | Metadata and filters | Attach `category` & `order_id` metadata; understand ScyllaDB `WHERE` filters vs client-side Python filters | [`lab/exercise/06-metadata/`](lab/exercise/06-metadata/) |
 | **07** | Custom instructions | Control extraction with privacy instructions (`prompt=...` / `custom_instructions`) to prevent storing PII/health data | [`lab/exercise/07-custom-instructions/`](lab/exercise/07-custom-instructions/) |
